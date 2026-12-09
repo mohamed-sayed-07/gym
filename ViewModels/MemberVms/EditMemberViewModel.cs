@@ -5,7 +5,8 @@ namespace Gym_Mangement_System.ViewModels.MemberVms
 {
     public class EditMemberViewModel
     {
-        public string FullName { get; set; } = default!;
+        public string?FullName { get; set; } = default!;
+        
         [Required(ErrorMessage = "Email is required")]
         [StringLength(100, ErrorMessage = "Email cannot exceed 100 characters.")]
         [EmailAddress(ErrorMessage = "Invalid Email format")]

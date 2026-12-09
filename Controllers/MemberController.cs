@@ -1,4 +1,5 @@
-﻿using Gym_Mangement_System.Services.Interfaces;
+﻿using Gym_Mangement_System.Services.classes;
+using Gym_Mangement_System.Services.Interfaces;
 using Gym_Mangement_System.ViewModels.MemberVms;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,7 +32,7 @@ namespace Gym_Mangement_System.Controllers
             return View();
         }
         [HttpPost]
-        public async Task< IActionResult> create(CreateMemberViewModel createMemberView,CancellationToken ct)
+        public async Task< IActionResult> Create(CreateMemberViewModel createMemberView,CancellationToken ct)
         {
             if(!ModelState.IsValid)
             {
@@ -47,5 +48,42 @@ namespace Gym_Mangement_System.Controllers
             TempData["SuccessMEssage"] = "Member created successfully";
             return RedirectToAction("Index");
         }
+        public async Task<IActionResult> Edit(int id, CancellationToken ct)
+        {
+            var memberForEdit = await _MemberService.GetMemberForEditAsync(id, ct);
+            if (memberForEdit == null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(memberForEdit);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute]int id, EditMemberViewModel editMemberView, CancellationToken ct)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(editMemberView);
+            }
+
+            var updated = await _MemberService.UpdateMemberAsync(id, editMemberView, ct);
+            if (!updated)
+            {
+                ModelState.AddModelError(string.Empty, "Member not found, or email/phone already exists.");
+                return View(editMemberView);
+            }
+
+            TempData["SuccessMessage"] = "Member updated successfully.";
+            return RedirectToAction(nameof(Index));
+        }
+        public IActionResult Delete(int id , CancellationToken ct)
+        {
+            _MemberService.GetMemberDetailsByIdAsync( id, ct);
+            return View();
+        }
+      
+
     }
 }

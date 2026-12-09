@@ -19,8 +19,7 @@ namespace Gym_Mangement_System.Repositories
         {
             return await _dbcontext.Set<Member>().AsNoTracking().ToListAsync(ct);
         }
-
-        public async Task<Member?> GetMemberByIdWithCurrentOrUpcomingMemberShipAsync(int id,DateTime Now, CancellationToken ct = default)
+        public async Task<Member?> GetMemberWithCurrentOrupcomingPlan(int id,DateTime Now, CancellationToken ct = default)
         {
         return await  
                 _dbcontext.Set<Member>().AsNoTracking()

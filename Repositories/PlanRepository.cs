@@ -2,6 +2,7 @@
 using Gym_Mangement_System.Entities;
 using Gym_Mangement_System.Repositories.Repositories.contract;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace Gym_Mangement_System.Repositories
 {
@@ -14,10 +15,15 @@ namespace Gym_Mangement_System.Repositories
 
         private GymDbContext _dbcontext { get; }
 
-        public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<Plan>> GetAllAsync(Expression<Func<Plan, bool>>? Predicate, CancellationToken ct = default)
         {
-            var plans = await _dbcontext.Plans.AsNoTracking().ToListAsync(ct);
-            return plans;
+            if (Predicate is null)
+            {
+                return await _dbcontext.Plans.AsNoTracking().ToListAsync(ct);
+            }
+            else
+            
+                return await _dbcontext.Plans.AsNoTracking().Where(Predicate).ToListAsync(ct);
         }
 
         public async Task<Plan?> GetplanByIdAsync(int id, CancellationToken ct = default)
