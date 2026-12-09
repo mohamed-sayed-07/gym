@@ -3,6 +3,7 @@ using Gym_Mangement_System.Entities;
 using Gym_Mangement_System.ViewModels.Membershipvms;
 using Gym_Mangement_System.ViewModels.MemberVms;
 using Gym_Mangement_System.ViewModels.NewFolder;
+using Gym_Mangement_System.ViewModels.Trainer;
 
 namespace Gym_Mangement_System.NewFolder
 {
@@ -74,6 +75,19 @@ namespace Gym_Mangement_System.NewFolder
 
             CreateMap<Member, MemberSelectListViewModel>();
             CreateMap<Plan, PlanSelectListViewModel>();
+            CreateMap<Trainer, TrainerViewModel>()
+               .ForMember(dest => dest.address, opt => opt.MapFrom(src => $"{src.address.BuildingNumber}-{src.address.Street}-{src.address.City}"));
+
+
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                .ForMember(dest => dest.address,
+                    opt => opt.MapFrom(src => new Address
+                    {
+                        BuildingNumber = src.BuildingNumber,
+                        Street = src.Street,
+                        City = src.City
+                    }));
+
         }
     }
 }

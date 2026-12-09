@@ -25,11 +25,13 @@ namespace Gym_Mangement_System
                     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
                 });
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            builder.Services.AddScoped<IMembershipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IPlanServices, PlanServices>();
+            builder.Services.AddScoped<IMembershipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
-            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddAutoMapper(options =>
             {
